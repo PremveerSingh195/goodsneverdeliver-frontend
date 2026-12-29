@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" fill="none">
+  <rect width="600" height="750" fill="#F5F3EE"/>
+  <rect x="115" y="160" width="370" height="430" rx="24" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="2"/>
+  <rect x="152" y="200" width="296" height="170" rx="16" fill="#18181B"/>
+  <path d="M188 302 L222 252 L254 316 L286 238 L318 328 L350 262 L382 296 L412 276" stroke="#B89A63" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="152" y="402" width="296" height="46" rx="10" fill="#F5F3EE"/>
+  <rect x="172" y="418" width="128" height="14" rx="7" fill="#18181B"/>
+  <rect x="152" y="468" width="140" height="82" rx="12" fill="#EAE6DD"/>
+  <rect x="308" y="468" width="140" height="82" rx="12" fill="#18181B"/>
+  <text x="176" y="514" fill="#18181B" font-family="ui-monospace, monospace" font-size="14" font-weight="600">24-BIT WAV</text>
+  <text x="334" y="514" fill="#FAF9F6" font-family="ui-monospace, monospace" font-size="14" font-weight="600">ROYALTY FREE</text>
+</svg>

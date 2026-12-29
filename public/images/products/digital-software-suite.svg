@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" fill="none">
+  <rect width="600" height="750" fill="#F5F3EE"/>
+  <rect x="96" y="135" width="408" height="480" rx="28" fill="#18181B"/>
+  <rect x="128" y="170" width="344" height="28" rx="6" fill="#27272A"/>
+  <circle cx="148" cy="184" r="5" fill="#71717A"/>
+  <circle cx="166" cy="184" r="5" fill="#71717A"/>
+  <circle cx="184" cy="184" r="5" fill="#71717A"/>
+  <rect x="128" y="228" width="216" height="190" rx="16" fill="#27272A"/>
+  <rect x="364" y="228" width="108" height="86" rx="14" fill="#B89A63"/>
+  <rect x="364" y="332" width="108" height="86" rx="14" fill="#3F3F46"/>
+  <rect x="128" y="440" width="344" height="62" rx="12" fill="#27272A"/>
+  <rect x="148" y="462" width="160" height="18" rx="9" fill="#E4E4E7"/>
+  <rect x="128" y="524" width="164" height="52" rx="12" fill="#F5F3EE"/>
+  <rect x="308" y="524" width="164" height="52" rx="12" fill="#27272A"/>
+  <text x="156" y="556" fill="#18181B" font-family="ui-sans-serif, system-ui" font-size="16" font-weight="600">PRO SUITE</text>
+  <text x="338" y="556" fill="#E4E4E7" font-family="ui-monospace, monospace" font-size="14">v4.2 KEY</text>
+</svg>

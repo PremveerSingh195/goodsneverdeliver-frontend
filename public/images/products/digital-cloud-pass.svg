@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" fill="none">
+  <rect width="600" height="750" fill="#F5F3EE"/>
+  <rect x="112" y="180" width="376" height="390" rx="26" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="2"/>
+  <path d="M232 325 C232 288 262 258 300 258 C338 258 368 288 368 325 C386 328 400 344 400 364 C400 386 382 404 360 404 H228 C204 404 186 384 186 360 C186 338 206 322 232 325 Z" fill="#18181B"/>
+  <rect x="164" y="454" width="272" height="58" rx="14" fill="#F5F3EE" stroke="#D6D3CD"/>
+  <text x="206" y="489" fill="#18181B" font-family="ui-monospace, monospace" font-size="16" font-weight="600">2 TB CLOUD · 1 YR</text>
+</svg>
