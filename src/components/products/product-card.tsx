@@ -223,6 +223,15 @@ export function ProductCard({
             {product.name}
           </Link>
 
+          {product.seller ? (
+            <Link
+              href={`/products?seller=${encodeURIComponent(product.seller.storeSlug)}`}
+              className="line-clamp-1 block text-[11px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            >
+              Sold by {product.seller.storeName}
+            </Link>
+          ) : null}
+
           <RatingStars rating={product.rating} reviewCount={product.reviewCount} />
         </div>
 

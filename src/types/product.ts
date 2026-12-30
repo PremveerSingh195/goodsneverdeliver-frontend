@@ -59,6 +59,13 @@ export interface Product {
   categoryName: string;
   brandName?: string;
   brandSlug?: string;
+  seller?: {
+    id: string;
+    sellerCode: string;
+    storeName: string;
+    storeSlug: string;
+    logoUrl?: string | null;
+  };
   images: string[];
   rating: number;
   reviewCount: number;
@@ -91,6 +98,7 @@ export interface ProductQueryParams {
   search?: string;
   category?: string;
   brand?: string;
+  seller?: string;
   collection?: string;
   featured?: boolean;
   minPrice?: number;

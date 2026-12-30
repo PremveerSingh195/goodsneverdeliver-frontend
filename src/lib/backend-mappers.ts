@@ -62,6 +62,13 @@ export interface BackendProductView {
   availableQuantity: number;
   category: { id: string; name: string; slug: string };
   brand: { id: string; name: string; slug: string } | null;
+  seller?: {
+    id: string;
+    sellerCode: string;
+    storeName: string;
+    storeSlug: string;
+    logoUrl: string | null;
+  } | null;
   status: string;
   isFeatured: boolean;
   averageRating: number;
@@ -224,6 +231,15 @@ export function mapBackendProduct(raw: BackendProductView): Product {
     categoryName: raw.category.name,
     brandName: raw.brand?.name ?? undefined,
     brandSlug: raw.brand?.slug ?? undefined,
+    seller: raw.seller
+      ? {
+          id: raw.seller.id,
+          sellerCode: raw.seller.sellerCode,
+          storeName: raw.seller.storeName,
+          storeSlug: raw.seller.storeSlug,
+          logoUrl: raw.seller.logoUrl,
+        }
+      : undefined,
     images: images.length > 0 ? images : [DEFAULT_PRODUCT_IMAGE],
     rating: raw.averageRating ?? 0,
     reviewCount: raw.reviewCount ?? 0,

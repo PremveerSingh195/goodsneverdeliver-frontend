@@ -28,6 +28,7 @@ export async function GET(request: NextRequest) {
     search: sp.get("search") ?? sp.get("q") ?? undefined,
     category: sp.get("category") ?? undefined,
     brand: sp.get("brand") ?? undefined,
+    seller: sp.get("seller") ?? undefined,
     collection: sp.get("collection") ?? undefined,
     featured: sp.get("featured") === "true" ? true : undefined,
     minPrice: parseOptionalNumber(sp.get("minPrice")),

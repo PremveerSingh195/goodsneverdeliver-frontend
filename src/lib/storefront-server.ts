@@ -55,6 +55,7 @@ export async function fetchStorefrontProducts(
   if (params.search) sp.set("q", params.search);
   if (params.category) sp.set("category", params.category);
   if (params.brand) sp.set("brand", params.brand);
+  if (params.seller) sp.set("seller", params.seller);
   if (params.featured || params.collection === "featured" || params.sort === "featured") {
     if (params.collection === "featured" || params.featured) {
       sp.set("featured", "true");

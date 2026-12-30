@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
+  ExternalLink,
   Heart,
   Loader2,
   LogOut,
@@ -14,6 +15,7 @@ import {
   MapPin,
   Package,
   ShieldCheck,
+  Store,
   User,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -22,6 +24,7 @@ import { useMounted } from "@/hooks/use-mounted";
 import { useSignOut } from "@/hooks/use-sign-out";
 import { authClient } from "@/lib/auth-client";
 import { getAuthErrorMessage } from "@/lib/auth-utils";
+import { publicEnv } from "@/lib/env";
 import { getInitials } from "@/lib/format";
 import {
   changePasswordSchema,
@@ -213,19 +216,43 @@ export function AccountOverviewClient({
             </div>
           </div>
 
-          <Button
-            type="button"
-            variant="outline"
-            disabled={isSigningOut}
-            onClick={() => void signOut()}
-          >
-            {isSigningOut ? (
-              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-            ) : (
-              <LogOut className="size-4" aria-hidden="true" />
-            )}
-            Sign Out
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button type="button" variant="secondary" asChild>
+              <a
+                href={
+                  displayRole === "ADMIN"
+                    ? `${publicEnv.crmUrl}/admin/dashboard`
+                    : displayRole === "SELLER"
+                      ? `${publicEnv.crmUrl}/seller/dashboard`
+                      : `${publicEnv.crmUrl}/become-a-seller`
+                }
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Store className="size-4" aria-hidden="true" />
+                {displayRole === "ADMIN"
+                  ? "Admin CRM"
+                  : displayRole === "SELLER"
+                    ? "Seller CRM"
+                    : "Become a Seller"}
+                <ExternalLink className="size-3.5" aria-hidden="true" />
+              </a>
+            </Button>
+
+            <Button
+              type="button"
+              variant="outline"
+              disabled={isSigningOut}
+              onClick={() => void signOut()}
+            >
+              {isSigningOut ? (
+                <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <LogOut className="size-4" aria-hidden="true" />
+              )}
+              Sign Out
+            </Button>
+          </div>
         </CardContent>
       </Card>
 

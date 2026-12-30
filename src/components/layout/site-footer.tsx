@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Globe, Mail, Share2 } from "lucide-react";
 import { ROUTES, STORE_CONFIG } from "@/constants";
+import { publicEnv } from "@/lib/env";
 import { Logo } from "@/components/common/logo";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { Separator } from "@/components/ui/separator";
@@ -20,10 +21,10 @@ const FOOTER_ACCOUNT_LINKS = [
 ] as const;
 
 const FOOTER_SUPPORT_LINKS = [
-  { label: "Shipping & Delivery", href: "/products" },
-  { label: "Returns & Care", href: "/categories" },
-  { label: "Sign In", href: ROUTES.login },
-  { label: "Create Account", href: ROUTES.register },
+  { label: "Shipping & Delivery", href: "/products", external: false },
+  { label: "Returns & Care", href: "/categories", external: false },
+  { label: "Become a Seller", href: `${publicEnv.crmUrl}/become-a-seller`, external: true },
+  { label: "Seller CRM", href: `${publicEnv.crmUrl}/login`, external: true },
 ] as const;
 
 /**
@@ -91,12 +92,23 @@ export function SiteFooter() {
               <ul className="space-y-2.5 text-sm">
                 {FOOTER_SUPPORT_LINKS.map((link) => (
                   <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      {link.label}
-                    </Link>
+                    {link.external ? (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        className="text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

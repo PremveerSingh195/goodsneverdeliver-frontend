@@ -65,6 +65,7 @@ export function ProductCatalogClient() {
 
   const search = searchParams.get("search") ?? "";
   const category = searchParams.get("category") ?? undefined;
+  const seller = searchParams.get("seller") ?? undefined;
   const collection = searchParams.get("collection") ?? undefined;
   const minPrice = parseNumberParam(searchParams.get("minPrice"));
   const maxPrice = parseNumberParam(searchParams.get("maxPrice"));
@@ -86,6 +87,7 @@ export function ProductCatalogClient() {
   } = useGetProductsQuery({
     search: search || undefined,
     category,
+    seller,
     collection,
     minPrice,
     maxPrice,
@@ -145,6 +147,11 @@ export function ProductCatalogClient() {
     (item) => item.slug === category
   )?.name;
 
+  const activeSellerStoreName = seller
+    ? productPage?.items.find((p) => p.seller?.storeSlug === seller)?.seller
+        ?.storeName ?? seller
+    : undefined;
+
   const totalCount = productPage?.total ?? 0;
   const totalPages = productPage?.totalPages ?? 1;
   const items = productPage?.items ?? [];
@@ -158,7 +165,7 @@ export function ProductCatalogClient() {
             Catalog
           </p>
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            {activeCategoryName ?? "All Products"}
+            {activeSellerStoreName ?? activeCategoryName ?? "All Products"}
           </h1>
           <p className="text-sm text-muted-foreground">
             {isLoading
@@ -253,6 +260,18 @@ export function ProductCatalogClient() {
                 type="button"
                 onClick={() => updateQueryParams({ category: undefined })}
                 aria-label="Remove category filter"
+              >
+                <X className="size-3" />
+              </button>
+            </Badge>
+          ) : null}
+          {seller ? (
+            <Badge variant="secondary" className="gap-1.5 py-1 pl-2.5 pr-1.5">
+              <span>Seller: {activeSellerStoreName}</span>
+              <button
+                type="button"
+                onClick={() => updateQueryParams({ seller: undefined })}
+                aria-label="Remove seller filter"
               >
                 <X className="size-3" />
               </button>

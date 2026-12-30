@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Heart, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
+import { Check, Heart, ShieldCheck, ShoppingBag, Store, Truck } from "lucide-react";
 import { toast } from "sonner";
 import { ROUTES } from "@/constants";
 import { authClient } from "@/lib/auth-client";
@@ -170,6 +170,19 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
         <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           {product.name}
         </h1>
+
+        {product.seller ? (
+          <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+            <Store className="size-4 shrink-0" aria-hidden="true" />
+            <span>Sold by</span>
+            <Link
+              href={`/products?seller=${encodeURIComponent(product.seller.storeSlug)}`}
+              className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+            >
+              {product.seller.storeName}
+            </Link>
+          </div>
+        ) : null}
 
         <div className="flex flex-wrap items-center gap-4">
           <RatingStars
